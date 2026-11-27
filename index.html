@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QuickPrompt — Генератор промптов для AI</title>
   <meta name="description" content="Быстро создавай идеальные промпты для ChatGPT, Claude и других AI. Простой, быстрый, бесплатный.">
+  <link rel="canonical" href="https://quickprompt.app">
   <style>
     :root {
       --primary: #6366f1;
@@ -17,9 +18,9 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; flex: 1; }
 
     /* Header */
     header { text-align: center; padding: 60px 20px; }
@@ -29,7 +30,8 @@
 
     /* Demo Grid */
     .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0; }
-    .demo-card { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; border: 1px solid var(--border); }
+    .demo-card { background: var(--card); border-radius: 12px; padding: 24px; text-align: center; border: 1px solid var(--border); transition: transform 0.2s; }
+    .demo-card:hover { transform: translateY(-4px); }
     .demo-card h3 { margin-bottom: 8px; color: var(--primary); }
     .demo-card p { color: var(--text-muted); font-size: 0.9rem; }
 
@@ -39,9 +41,8 @@
 
     .form-group { margin-bottom: 24px; }
     .form-label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; }
-    .form-select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
-
-    textarea { width: 100%; min-height: 120px; padding: 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; font-family: monospace; resize: vertical; }
+    .form-select, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
+    textarea { min-height: 120px; padding: 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: monospace; resize: vertical; }
     textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
@@ -64,7 +65,15 @@
     .stat-label { color: var(--text-muted); font-size: 0.9rem; }
 
     /* Footer */
-    footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 60px; }
+    footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: auto; }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Social Proof */
+    .social-proof { text-align: center; margin: 40px 0; }
+    .social-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+    .social-btn { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+    .social-btn:hover { border-color: var(--primary); }
 
     /* Responsive */
     @media (max-width: 768px) {
@@ -76,8 +85,19 @@
 <body>
   <div class="container">
     <header>
-      <h1>Создавай идеальные <span>прому для AI</span></h1>
+      <h1>Создавай идеальные <span>промпы для AI</span></h1>
       <p>Быстро генерируй промпты для ChatGPT, Claude, Gemini и других искусственных интеллектов. Просто введи свою идею — мы сделаем остальное.</p>
+
+      <div class="social-proof">
+        <div class="social-buttons">
+          <a href="https://github.com/Snoopick/quickprompt" target="_blank" class="social-btn" onclick="starRepo()">
+            <span>★</span> Star on GitHub
+          </a>
+          <a href="https://twitter.com/share?url=https://quickprompt.app" target="_blank" class="social-btn">
+            <span>🐦</span> Share on X
+          </a>
+        </div>
+      </div>
     </header>
 
     <div class="demo-grid">
@@ -130,7 +150,7 @@
         <label class="form-label">Стиль промпта</label>
         <select id="promptStyle" class="form-select">
           <option value="direct">Прямой и ясный</option>
-          <option value="detailed">Подробный и детальный</option>
+          <option value="detailed" selected>Подробный и детальный</option>
           <option value="step-by-step">Пошаговый план</option>
           <option value="question-based">Как вопрос</option>
           <option value="expert">Как эксперт в области</option>
@@ -141,7 +161,7 @@
       <div class="form-group">
         <label class="form-label">Целевая модель AI</label>
         <select id="aiModel" class="form-select">
-          <option value="gpt4">ChatGPT-4 / Claude 3.5</option>
+          <option value="gpt4" selected>ChatGPT-4 / Claude 3.5</option>
           <option value="claude">Claude 3.5 Sonnet</option>
           <option value="gemini">Google Gemini 1.5</option>
           <option value="llama">Llama 3 / Open-source</option>
@@ -153,7 +173,7 @@
         <label class="form-label">Формат вывода</label>
         <select id="outputFormat" class="form-select">
           <option value="paragraph">Абзац текста</option>
-          <option value="bullet-list">Маркированный список</option>
+          <option value="bullet-list" selected>Маркированный список</option>
           <option value="numbered">Нумерованный список</option>
           <option value="code">Блок кода</option>
           <option value="table">Таблица</option>
@@ -178,19 +198,18 @@
     <footer>
       <p>QuickPrompt — генератор промптов для AI. Создано с любовью к технологиям.</p>
       <p style="margin-top: 8px;">
-        <a href="#" onclick="showFeedback()" style="color: var(--primary);">Обратная связь</a> &bull;
-        <a href="#" onclick="sharePrompt()" style="color: var(--primary);">Поделиться</a> &bull;
-        <a href="#" onclick="openSource()" style="color: var(--primary);">GitHub</a>
+        <a href="#" onclick="showFeedback()">Обратная связь</a> &bull;
+        <a href="#" onclick="sharePrompt()">Поделиться</a> &bull;
+        <a href="https://github.com/Snoopick/quickprompt" target="_blank">GitHub</a> &bull;
+        <a href="https://buymeacoffee.com/quickprompt" target="_blank" style="color: var(--primary);">Поддержать проект</a>
       </p>
+      <p style="margin-top: 16px; font-size: 0.8rem;">MIT License &bull; © 2026 QuickPrompt</p>
     </footer>
   </div>
 
   <script>
-    // Store prompts in localStorage
-    let promptHistory = JSON.parse(localStorage.getItem('quickprompt_history') || '[]');
+    // Initialize stats
     let stats = JSON.parse(localStorage.getItem('quickprompt_stats') || '{"users": 124, "prompts": 8472, "model": "gpt4"}');
-
-    // Update displayed stats
     document.getElementById('userCount').textContent = stats.users + '+';
     document.getElementById('promptCount').textContent = stats.prompts + '+';
 
@@ -244,13 +263,6 @@
 
       document.getElementById('outputPrompt').value = prompt;
       document.getElementById('copyBtn').style.display = 'inline-flex';
-
-      // Add to history
-      const historyItem = { topic, style, model, timestamp: Date.now() };
-      promptHistory.unshift(historyItem);
-      promptHistory = promptHistory.slice(0, 10);
-      localStorage.setItem('quickprompt_history', JSON.stringify(promptHistory));
-
       updateStats();
     }
 
@@ -272,12 +284,12 @@
       document.getElementById('inputTopic').focus();
     }
 
-    // Show feedback modal
-    function showFeedback() {
-      const feedback = prompt('Спасибо за обратную связь! Что вам нравится или что можно улучшить?', '');
-      if (feedback) {
-        alert('Спасибо! Ваше мнение важно для нас.');
-      }
+    // Star on GitHub
+    function starRepo() {
+      window.open('https://github.com/Snoopick/quickprompt', '_blank');
+      stats.users++;
+      localStorage.setItem('quickprompt_stats', JSON.stringify(stats));
+      document.getElementById('userCount').textContent = stats.users + '+';
     }
 
     // Share prompt
@@ -295,9 +307,12 @@
       }
     }
 
-    // Open source code
-    function openSource() {
-      window.open('https://github.com/Snoopick/quickprompt', '_blank');
+    // Show feedback modal
+    function showFeedback() {
+      const feedback = prompt('Спасибо за обратную связь! Что вам нравится или что можно улучшить?', '');
+      if (feedback) {
+        alert('Спасибо! Ваше мнение важно для нас.');
+      }
     }
 
     // Keyboard shortcut
